@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management System - 239J59</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff6b9d;
+            --pastel-pink: #ffb6c1;
+            --lavender: #e6e6fa;
+            --pastel-purple: #d8bfd8;
+            --soft-purple: #c4a1d8;
+            --deep-pink: #ff1493;
+            --soft-blue: #a8d8ea;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fdf6fa 0%, #f8f0ff 50%, #fff0f5 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.15);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+        
+        .glass-card:hover {
+            box-shadow: 0 12px 35px rgba(255, 107, 157, 0.25);
+            transform: translateY(-5px);
+        }
+        
+        .header-gradient {
+            background: linear-gradient(135deg, var(--primary-pink), var(--soft-purple));
+            color: white;
+            border-radius: 20px 20px 0 0;
+            padding: 50px;
+        }
+        
+        .btn-pink {
+            background: linear-gradient(135deg, var(--primary-pink), var(--deep-pink));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 15px 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+            font-weight: 600;
+            font-size: 1.2em;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-pink:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.6);
+            color: white;
+        }
+        
+        .btn-blue {
+            background: linear-gradient(135deg, var(--soft-blue), #74b9ff);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 15px 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(168, 216, 234, 0.4);
+            font-weight: 600;
+            font-size: 1.2em;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-blue:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(168, 216, 234, 0.6);
+            color: white;
+        }
+        
+        .feature-icon {
+            font-size: 4em;
+            background: linear-gradient(135deg, var(--primary-pink), var(--soft-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .access-options {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.1), rgba(216, 191, 216, 0.1));
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 2px dashed rgba(255, 107, 157, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="glass-card text-center">
+                    <div class="header-gradient">
+                        <i class="fas fa-graduation-cap feature-icon"></i>
+                        <h1 class="display-4 fw-bold mb-3">Student Management System</h1>
+                        <p class="lead mb-4 opacity-90">Beautiful and efficient student data management</p >
+                    </div>
+                    
+                    <div class="p-5">
+                        <div class="access-options">
+                            <h3 class="mb-4" style="color: #8b4789;">Choose Your Access Method</h3>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="p-3">
+                                        <i class="fas fa-users feature-icon" style="font-size: 3em;"></i>
+                                        <h4 style="color: #6a0dad;">Direct Access</h4>
+                                        <p class="text-muted mb-4">Go directly to student management</p >
+                                        <a th:href="@{/students}" class="btn-pink">
+                                            <i class="fas fa-users me-2"></i>
+                                            Manage All The Students!
+                                        </a >
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="p-3">
+                                        <i class="fas fa-lock feature-icon" style="font-size: 3em;"></i>
+                                        <h4 style="color: #6a0dad;">Secure Login</h4>
+                                        <p class="text-muted mb-4">Access with username and password</p >
+                                        <a th:href="@{/login}" class="btn-blue">
+                                            <i class="fas fa-sign-in-alt me-2"></i>
+                                            Login
+                                        </a >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <p class="text-muted">
+                                <i class="fas fa-info-circle me-2"></i>
+                                ID: 239J59 • Computer Science 2023 • 
+                                <span th:text="${#temporals.format(#temporals.createNow(), 'yyyy')}">2025</span>
+                            </p >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

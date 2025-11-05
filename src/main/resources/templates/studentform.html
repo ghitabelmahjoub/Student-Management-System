@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Form - 239J59</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff6b9d;
+            --pastel-pink: #ffb6c1;
+            --lavender: #e6e6fa;
+            --pastel-purple: #d8bfd8;
+            --soft-purple: #c4a1d8;
+            --deep-pink: #ff1493;
+            --light-bg: #fdf6fa;
+            --card-shadow: 0 8px 25px rgba(255, 107, 157, 0.15);
+            --hover-shadow: 0 12px 35px rgba(255, 107, 157, 0.25);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fdf6fa 0%, #f8f0ff 50%, #fff0f5 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-attachment: fixed;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+        
+        .header-gradient {
+            background: linear-gradient(135deg, var(--primary-pink), var(--soft-purple));
+            color: white;
+            border-radius: 20px 20px 0 0;
+            padding: 30px;
+        }
+        
+        .btn-pink {
+            background: linear-gradient(135deg, var(--primary-pink), var(--deep-pink));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+            font-weight: 600;
+            margin: 5px;
+        }
+        
+        .btn-pink:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.6);
+            color: white;
+        }
+        
+        .btn-purple {
+            background: linear-gradient(135deg, var(--soft-purple), #9b59b6);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(200, 161, 216, 0.4);
+            font-weight: 600;
+            margin: 5px;
+        }
+        
+        .btn-purple:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(200, 161, 216, 0.6);
+            color: white;
+        }
+        
+        .form-control {
+            border-radius: 15px;
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 157, 0.25);
+        }
+        
+        .form-label {
+            color: #8b4789;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .required-star {
+            color: var(--primary-pink);
+        }
+        
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.15);
+            border-bottom: 1px solid rgba(255, 182, 193, 0.3);
+        }
+        
+        .brand-text {
+            background: linear-gradient(135deg, var(--primary-pink), var(--soft-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            font-size: 1.5em;
+        }
+        
+        .welcome-badge {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 12px 25px;
+            color: #8b4789;
+            border: 2px solid rgba(255, 182, 193, 0.5);
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.2);
+        }
+        
+        .form-section {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.05), rgba(216, 191, 216, 0.05));
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light nav-glass">
+        <div class="container">
+            <a class="navbar-brand brand-text" th:href="@{/index239J59}">
+                <i class="fas fa-graduation-cap me-2"></i>
+                Student Manager 239J59
+            </a >
+            <div class="navbar-nav ms-auto">
+                <span class="welcome-badge">
+                    <i class="fas fa-user-circle me-2"></i>
+                    Welcome, <strong th:text="${session.user != null ? session.user.username : 'Guest'}"></strong>!
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <!-- Header Section -->
+        <div class="glass-card mb-4">
+            <div class="header-gradient text-center">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-user-plus me-3" th:if="${student.id == null}"></i>
+                    <i class="fas fa-user-edit me-3" th:unless="${student.id == null}"></i>
+                    <span th:if="${student.id == null}">Add New Student</span>
+                    <span th:unless="${student.id == null}">Edit Student</span>
+                </h1>
+                <p class="lead mb-0 opacity-90" th:if="${student.id == null}">Create a new student record in the system</p >
+                <p class="lead mb-0 opacity-90" th:unless="${student.id == null}">Update existing student information</p >
+            </div>
+        </div>
+
+        <!-- Student Form -->
+        <div class="glass-card">
+            <div class="p-4">
+                <form th:action="@{/students/save}" th:object="${student}" method="post">
+                    <input type="hidden" th:field="*{id}">
+                    
+                    <div class="form-section">
+                        <h4 class="mb-4" style="color: #8b4789;">
+                            <i class="fas fa-id-card me-2"></i>
+                            Student Information
+                        </h4>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="studentId" class="form-label">
+                                    Student ID <span class="required-star">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="studentId" th:field="*{studentId}" 
+                                       placeholder="Enter student ID" required>
+                                <div class="form-text">Unique identifier for the student</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">
+                                    Full Name <span class="required-star">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="name" th:field="*{name}" 
+                                       placeholder="Enter full name" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="mb-4" style="color: #8b4789;">
+                            <i class="fas fa-address-book me-2"></i>
+                            Contact Details
+                        </h4>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-1"></i>
+                                    Email Address
+                                </label>
+                                <input type="email" class="form-control" id="email" th:field="*{email}" 
+                                       placeholder="student@email.com">
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">
+                                    <i class="fas fa-phone me-1"></i>
+                                    Phone Number
+                                </label>
+                                <input type="text" class="form-control" id="phone" th:field="*{phone}" 
+                                       placeholder="13800138000">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="mb-4" style="color: #8b4789;">
+                            <i class="fas fa-users me-2"></i>
+                            Academic Information
+                        </h4>
+                        
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="className" class="form-label">
+                                    <i class="fas fa-graduation-cap me-1"></i>
+                                    Class Name
+                                </label>
+                                <input type="text" class="form-control" id="className" th:field="*{className}" 
+                                       value="2023 Computer Science">
+                                <div class="form-text">Class and major information</div>
+                            </div>
+                        </div>
+                        
+                        <div th:if="${student.id != null}" class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    Created Date
+                                </label>
+                                <input type="text" class="form-control" 
+                                       th:value="${#temporals.format(student.createdDate, 'MMMM dd, yyyy HH:mm')}" 
+                                       readonly style="background-color: #f8f9fa;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn-pink">
+                            <i class="fas fa-save me-2" th:if="${student.id == null}"></i>
+                            <i class="fas fa-sync-alt me-2" th:unless="${student.id == null}"></i>
+                            <span th:if="${student.id == null}">Save Student</span>
+                            <span th:unless="${student.id == null}">Update Student</span>
+                        </button>
+                        <a th:href="@{/students}" class="btn-purple">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            Back to List
+                        </a >
+                        <a th:href="@{/logout}" class="btn-pink">
+                            <i class="fas fa-sign-out-alt me-2"></i>
+                            Logout
+                        </a >
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- Footer -->
+        <div class="text-center mt-5">
+            <p class="text-muted">
+                <i class="fas fa-heart me-1" style="color: var(--primary-pink);"></i>
+                Student Management System • ID: 239J59 • Computer Science 2023
+            </p >
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
